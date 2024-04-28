@@ -1,0 +1,7 @@
+﻿namespace Ecommerce.CatalogComponent;
+
+public class CatalogOptions
+{
+    public string PicBaseUrl { get; set; }
+    public bool UseCustomizationData { get; set; }
+}

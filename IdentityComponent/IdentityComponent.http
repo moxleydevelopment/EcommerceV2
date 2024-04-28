@@ -1,0 +1,6 @@
+@IdentityComponent_HostAddress = http://localhost:5089
+
+GET {{IdentityComponent_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,12 @@
+﻿global using System.ComponentModel.DataAnnotations;
+global using System.Text;
+global using System.Text.Json;
+global using Microsoft.EntityFrameworkCore;
+global using Ecommerce.EventBus.Abstractions;
+global using Ecommerce.EventBus.Events;
+global using Ecommerce.ServiceDefaults;
+global using WebhookComponent.Infrastructure;
+global using WebhookComponent.IntegrationEvents;
+global using WebhookComponent.Model;
+global using WebhookComponent.Services;
+global using WebhookComponent;

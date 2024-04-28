@@ -1,0 +1,6 @@
+@CatalogComponent_HostAddress = http://localhost:5038
+
+GET {{CatalogComponent_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
