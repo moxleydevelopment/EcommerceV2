@@ -83,7 +83,7 @@ namespace IdentityComponent.Configuration
                     {
                         new Secret("secret".Sha256())
                     },
-                    ClientUri = $"{configuration["WebAppClient"]}",                             // public uri of the client
+                    ClientUri = $"{configuration["WebAppClient"]}",     // public uri of the client
                     AllowedGrantTypes = GrantTypes.Code,
                     AllowAccessTokensViaBrowser = false,
                     RequireConsent = false,
@@ -165,7 +165,7 @@ namespace IdentityComponent.Configuration
                     AllowedGrantTypes = GrantTypes.Implicit,
                     AllowAccessTokensViaBrowser = true,
 
-                    RedirectUris = { $"{configuration["Ordering ApiClient"]}/swagger/oauth2-redirect.html" },
+                    RedirectUris = { $"{configuration["OrderingApiClient"]}/swagger/oauth2-redirect.html" },
                     PostLogoutRedirectUris = { $"{configuration["OrderingApiClient"]}/swagger/" },
 
                     AllowedScopes =

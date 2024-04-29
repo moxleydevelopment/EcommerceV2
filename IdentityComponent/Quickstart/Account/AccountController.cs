@@ -7,6 +7,7 @@ using Duende.IdentityServer.Extensions;
 using Duende.IdentityServer.Models;
 using Duende.IdentityServer.Services;
 using Duende.IdentityServer.Stores;
+using IdentityComponent.Data;
 using IdentityComponent.Models;
 using IdentityModel;
 using Microsoft.AspNetCore.Authentication;
@@ -28,6 +29,7 @@ namespace IdentityServerHost.Quickstart.UI
         private readonly IAuthenticationSchemeProvider _schemeProvider;
         private readonly IAuthenticationHandlerProvider _handlerProvider;
         private readonly IEventService _events;
+        private readonly ApplicationDbContext _context;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
@@ -36,7 +38,8 @@ namespace IdentityServerHost.Quickstart.UI
             IClientStore clientStore,
             IAuthenticationSchemeProvider schemeProvider,
             IAuthenticationHandlerProvider handlerProvider,
-            IEventService events)
+            IEventService events,
+            ApplicationDbContext context)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -45,6 +48,7 @@ namespace IdentityServerHost.Quickstart.UI
             _schemeProvider = schemeProvider;
             _handlerProvider = handlerProvider;
             _events = events;
+            _context = context;
         }
 
         /// <summary>

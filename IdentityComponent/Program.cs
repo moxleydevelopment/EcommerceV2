@@ -24,7 +24,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
 
 builder.Services.AddIdentityServer(options =>
 {
-    options.IssuerUri = "null";
+    options.IssuerUri = "https://localhost:5001";
     options.Authentication.CookieLifetime = TimeSpan.FromHours(2);
 
     options.Events.RaiseErrorEvents = true;
@@ -66,6 +66,7 @@ app.UseRouting();
 app.UseIdentityServer();
 
 app.UseAuthorization();
+//app.MapRazorPages().RequireAuthorization();
 
 app.MapDefaultControllerRoute();
 

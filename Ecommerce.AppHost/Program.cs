@@ -7,12 +7,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("redis");
 var rabbitMq = builder.AddRabbitMQ("EventBus");
-var postgres = builder.AddPostgres("Databases")
-    .WithAnnotation(new ContainerImageAnnotation
-    {
-        Image = "ankane/pgvector",
-        Tag = "latest"
-    });
+var postgres = builder.AddPostgres("Databases");
 
 var catalogDb = postgres.AddDatabase("CatalogDB");
 var identityDb = postgres.AddDatabase("IdentityDB");
@@ -62,11 +57,12 @@ var webhooksClient = builder.AddProject<Projects.WebhookClient>("webhookclient")
 
 webhooksClient.WithReference(webhooksClient);
 
-/*identityApi.WithEnvironmentForServiceBinding("BasketApiClient", basketApi)
-        .WithEnvironmentForServiceBinding("OrderingApiClient", orderingApi)
-        .WithEnvironmentForServiceBinding("CatalogApiClient", catalogApi)
-        .WithEnvironmentForServiceBinding("WebhooksWebClient", webhooksClient)
-        .WithEnvironmentForServiceBinding("WebhooksApiClient", webHooksApi);*/
+identityApi.WithReference(basketApi)
+        .WithReference(orderingApi)
+        .WithReference(catalogApi)
+        .WithReference(webhooksClient)
+        .WithReference(webHooksApi);
+
 
 
 

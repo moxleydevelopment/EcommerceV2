@@ -25,8 +25,8 @@ public static class Extensions
         var configuration = builder.Configuration;
         var services = builder.Services;
 
-        var identityUrl = configuration.GetRequiredValue("IdentityUrl");
-        var callBackUrl = configuration.GetRequiredValue("CallBackUrl");
+        var identityUrl = configuration.GetSection("Identity").GetRequiredValue("Url");
+        var callBackUrl = configuration.GetSection("Callback").GetRequiredValue("Url");
         var sessionCookieLifetime = configuration.GetValue("SessionCookieLifetimeMinutes", 60);
 
         // Add Authentication services
