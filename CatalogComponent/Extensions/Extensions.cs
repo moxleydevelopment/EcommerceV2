@@ -5,20 +5,20 @@ public static class Extensions
     public static void AddApplicationServices(this IHostApplicationBuilder builder)
     {
 
-       /* builder.AddNpgsqlDbContext<CatalogContext>("CatalogDB", configureDbContextOptions: dbContextOptionsBuilder =>
+      builder.AddNpgsqlDbContext<CatalogContext>("CatalogDB", configureDbContextOptions: dbContextOptionsBuilder =>
         {
             dbContextOptionsBuilder.UseNpgsql(builder =>
             {
                 
                 builder.UseVector();
             });
-        });*/
+        });
 
 
-        builder.AddNpgsqlDbContext<CatalogContext>("CatalogDB");
+        //builder.AddNpgsqlDbContext<CatalogContext>("CatalogDB");
 
         // REVIEW: This is done for development ease but shouldn't be here in production
-        //builder.Services.AddMigration<CatalogContext, CatalogContextSeed>();
+        builder.Services.AddMigration<CatalogContext, CatalogContextSeed>();
 
        // Add the integration services that consume the DbContext
        builder.Services.AddTransient<IIntegrationEventLogService, IntegrationEventLogService<CatalogContext>>();

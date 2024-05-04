@@ -7,7 +7,13 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("redis");
 var rabbitMq = builder.AddRabbitMQ("EventBus");
-var postgres = builder.AddPostgres("Databases");
+var postgres = builder.AddPostgres("Databases")
+    .WithPgAdmin()
+    .WithAnnotation(new ContainerImageAnnotation
+    {
+        Image = "ankane/pgvector",
+        Tag = "latest"
+    });
 
 var catalogDb = postgres.AddDatabase("CatalogDB");
 var identityDb = postgres.AddDatabase("IdentityDB");
@@ -38,7 +44,7 @@ var basketApi = builder.AddProject<Projects.BasketComponent>("basketcomponent")
 var orderingApi = builder.AddProject<Projects.OrderingComponent>("orderingcomponent")
                     .WithReference(rabbitMq)
                     .WithReference(orderDb)
-                    .WithReference( identityApi);
+                    .WithReference(identityApi);
 
 builder.AddProject<Projects.OrderProcessor>("orderprocessor")
     .WithReference(rabbitMq)

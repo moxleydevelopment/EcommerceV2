@@ -4,6 +4,7 @@ using Ecommerce.ServiceDefaults;
 using IdentityComponent;
 using IdentityComponent.Configuration;
 using IdentityComponent.Data;
+using IdentityComponent.Data.Migrations;
 using IdentityComponent.Models;
 using IdentityComponent.Services;
 using Microsoft.AspNetCore.Identity;
@@ -15,6 +16,9 @@ builder.AddServiceDefaults();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.AddNpgsqlDbContext<ApplicationDbContext>("IdentityDB");
+
+
+//builder.Services.AddMigration<ApplicationDbContext>();
 
 builder.Services.AddMigration<ApplicationDbContext, UsersSeed>();
 
@@ -67,7 +71,10 @@ app.UseIdentityServer();
 
 app.UseAuthorization();
 //app.MapRazorPages().RequireAuthorization();
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapDefaultControllerRoute();
+//app.MapDefaultControllerRoute();
 
 app.Run();

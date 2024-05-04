@@ -1,9 +1,14 @@
 ﻿using Ecommerce.Catalog.API;
+using Ecommerce.CatalogComponent.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 builder.AddDefaultOpenApi();
+//builder.AddNpgsqlDbContext<CatalogContext>("CatalogDB");
+
+
+
 
 builder.AddApplicationServices();
 
@@ -23,5 +28,5 @@ app.MapGroup("/api/v1/catalog")
     .MapCatalogApi();
 
 
-
-app.Run();
+await app.RunAsync();
+//app.Run();

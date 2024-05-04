@@ -11,7 +11,7 @@ namespace Microsoft.AspNetCore.Hosting;
 
 public static class MigrateDbContextExtensions
 {
-    private static readonly string ActivitySourceName = "DbMigrations";
+    public static readonly string ActivitySourceName = "DbMigrations";
     private static readonly ActivitySource ActivitySource = new(ActivitySourceName);
 
     public static IServiceCollection AddMigration<TContext>(this IServiceCollection services)

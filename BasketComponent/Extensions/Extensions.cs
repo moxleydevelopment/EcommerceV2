@@ -10,11 +10,13 @@ public static class Extensions
 {
     public static void AddApplicationServices(this IHostApplicationBuilder builder)
     {
-        builder.AddDefaultAuthentication();
+        //builder.AddDefaultAuthentication();
 
         builder.AddRedis("redis");
+        builder.Services.AddGrpc();
 
-        builder.Services.AddSingleton<IBasketRepository, RedisBasketRepository>();
+        // was singleton
+        builder.Services.AddTransient<IBasketRepository, RedisBasketRepository>();
 
         builder.AddRabbitMqEventBus("EventBus")
                .AddSubscription<OrderStartedIntegrationEvent, OrderStartedIntegrationEventHandler>()
